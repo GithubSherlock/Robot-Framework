@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<!--
+@file test.launch
+
+@author Dwayne Steinke
+@date 09.10.19
+
+@brief Launch file to launch franka control and load controllers for use with rf_robot_control.
+
+@param robot_ip The robot IP-address
+@param load_gripper
+
+test.launch
+rf_robot_control
+
+Created by Dwayne Steinke on 09.10.19 for a project thesis at the
+Institute of Automatic Control (IRT), Leibniz University Hannover.
+-->
+
+<launch>
+  <arg name="robot_ip" />
+  <arg name="load_gripper" default="true" />
+  <include file="$(find franka_control)/launch/franka_control.launch" >
+    <arg name="robot_ip" value="$(arg robot_ip)" />
+    <arg name="load_gripper" value="$(arg load_gripper)" />
+  </include>
+
+
+<!-- Load joint controller configurations from YAML file to parameter server -->
+  <rosparam command="load" file="$(find rf_robot_control)/config/rf_panda_controllers_and_motion_generators.yaml" />
+
+<!-- load the controllers -->
+<node name="controller_manager" pkg="controller_manager" type="spawner" respawn="false" output="screen" args="--stopped rf_ptp_motion_generator rf_lin_motion_generator rf_move_to_contact" />
+
+
+<!--<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" respawn="true" output="screen" />
+
+
+<node name="joint_state_desired_publisher" pkg="topic_tools" type="relay" args="joint_states joint_states_desired" />-->
+</launch>

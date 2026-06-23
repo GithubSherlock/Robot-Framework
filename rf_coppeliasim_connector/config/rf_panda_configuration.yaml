@@ -1,0 +1,52 @@
+## @file rf_panda_configuration.yaml
+##
+## @author Tom Hattendorf
+## @date 05.08.2021
+##
+## @brief Controller and motion generator decleration
+##
+## The controllers can be loaded in a launch file and used with ros control, parameters are specific for the panda robot.
+##
+## rf_panda_configuration.yaml
+## rf_robot_control
+##
+## Created by Tom hattendorf on 05.08.21 for a project thesis at the
+## Institute of Automatic Control (IRT), Leibniz University Hannover.
+##
+
+joint_names: &joint_names
+  - panda_joint1
+  - panda_joint2
+  - panda_joint3
+  - panda_joint4
+  - panda_joint5
+  - panda_joint6
+  - panda_joint7
+
+arm_id: &arm_id panda
+
+gripper_names:
+  - panda_gripper_joint1
+  - panda_gripper_joint2
+
+tcp_name: panda_tip
+
+base_name: panda_base
+
+dh_parameters: 
+  a: [0, 0, 0, 0.0825, -0.0825, 0, 0.088, 0]
+  d: [0.333, 0, 0.316, 0, 0.384, 0, 0, 0.21693]
+  # If no gripper is attached:
+  # d: [0.333, 0, 0.316, 0, 0.384, 0, 0, 0.107]
+  alpha: [0, -1.570796327, 1.570796327, 1.570796327, -1.570796327, 1.570796327, 1.570796327, 0] 
+  convention: CRAIG
+
+## Controllers
+
+rf_ptp_motion_generator:
+    type: position_controllers/JointTrajectoryController
+    joints: *joint_names
+
+rf_lin_motion_generator:
+    type: rf_cartesian_motion_generator/RFCartesianMotionGenerator
+    arm_id: *arm_id

@@ -1,0 +1,55 @@
+## @file rf_panda_configuration.yaml
+##
+## @author Tom Hattendorf
+## @date 05.08.2021
+##
+## @brief Controller, robot parameters and motion generator declaration
+## 
+## This file contains the configurations for a UR5.
+## The controllers can be loaded in a launch file and used with ros control, parameters are specific for the universal robot.
+##
+## rf_panda_configuration.yaml
+## rf_robot_control
+##
+## Created by Tom Hattendorf on 05.08.2021 for a project thesis at the
+## Institute of Automatic Control (IRT), Leibniz University Hannover.
+##
+
+
+joint_names: &joint_names
+  - elbow_joint
+  - shoulder_lift_joint
+  - shoulder_pan_joint 
+  - wrist_1_joint 
+  - wrist_2_joint 
+  - wrist_3_joint
+
+gripper_names:
+  - gripper_joint1
+  - gripper_joint2
+
+tcp_name: UR5_tip
+
+base_name: UR5_base
+
+dh_parameters: 
+  a: [0, 0, -0.425, -0.39225, 0, 0, 0]
+  d: [0, 0.089159, 0, 0, 0.10915, 0.09465, 0.1922]
+  # If no gripper is attached:
+  # d: [0, 0.089159, 0, 0, 0.10915, 0.09465, 0.0823]
+  alpha: [0, 1.570796327, 0, 0, 1.570796327, -1.570796327, 0] 
+  convention: DH
+
+  
+## Controllers
+
+arm_id: &arm_id universal
+
+rf_ptp_motion_generator:
+    type: position_controllers/JointTrajectoryController
+    joints: *joint_names
+
+rf_lin_motion_generator:
+    type: rf_cartesian_motion_generator/RFCartesianMotionGenerator
+    arm_id: *arm_id
+

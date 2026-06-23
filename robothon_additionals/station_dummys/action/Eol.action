@@ -1,0 +1,10 @@
+#goal definition
+bool new_esc_loaded
+---
+#result definition
+# 1 : finished and okay; 
+# 2 : finished and not okay
+int32 eol_test_succeeded
+---
+#feedback
+int32 time_remaining

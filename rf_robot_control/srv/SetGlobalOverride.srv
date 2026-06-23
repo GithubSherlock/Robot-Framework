@@ -1,0 +1,5 @@
+# @brief New override value between 0 and 100
+# 100 => Full specified speed
+uint8 newValue
+---
+#Return nothing

@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<!--
+@file panda.launch
+
+@author Tom Hattendorf
+@date 05.08.21
+
+@brief Launch file to launch the hardware interface and controllers for the Panda robot to use with CoppeliaSim.
+
+
+panda.launch
+rf_coppelia_interface
+
+Created by Tom Hattendorf on 05.08.21 for a project thesis at the
+Institute of Automatic Control (IRT), Leibniz University Hannover.
+-->
+
+<launch>
+<!-- Load robot description, with or without gripper depending on argument-->
+  <arg name="load_gripper" default="true"/>
+  <param name="robot_description" command="$(find xacro)/xacro --inorder $(find franka_description)/robots/panda/panda.urdf.xacro hand:=$(arg load_gripper)" />
+
+<!-- Load joint controller configurations from YAML file to parameter server -->
+  <rosparam command="load" file="$(find rf_coppelia_interface)/config/rf_panda_configuration.yaml" />
+
+<!-- load robot connector node for coppeliasim-->
+  <node name="robot" pkg="rf_coppelia_interface" type="node" respawn="false" output="screen"/>
+
+
+<!-- If desired, load gripper connector node for coppeliasim-->
+  <node name="gripper" pkg="rf_coppelia_interface" type="coppelia_gripper_interface_node" respawn="false" output="screen" if="$(arg load_gripper)" />
+
+
+<!-- load the controllers -->
+  <node name="controller_manager" pkg="controller_manager" type="spawner" respawn="false" output="screen" args="--stopped rf_ptp_motion_generator rf_lin_motion_generator" />
+
+
+</launch>

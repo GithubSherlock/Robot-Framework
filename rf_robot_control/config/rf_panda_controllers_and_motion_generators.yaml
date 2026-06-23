@@ -1,0 +1,42 @@
+## @file rf_controllers_and_motion_generators.yaml
+##
+## @author Dwayne Steinke
+## @date 09.10.19
+##
+## @brief Controller and motion generator decleration
+##
+## The controllers can be loaded in a launch file and used with ros control.
+##
+## rf_controllers_and_motion_generators.yaml
+## rf_robot_control
+##
+## Created by Dwayne Steinke on 09.10.19 for a project thesis at the
+## Institute of Automatic Control (IRT), Leibniz University Hannover.
+##
+
+joint_names: &joint_names
+  - panda_joint1
+  - panda_joint2
+  - panda_joint3
+  - panda_joint4
+  - panda_joint5
+  - panda_joint6
+  - panda_joint7
+
+
+rf_ptp_motion_generator:
+    type: position_controllers/JointTrajectoryController
+    joints: *joint_names
+
+rf_lin_motion_generator:
+    type: rf_cartesian_motion_generator/RFCartesianMotionGenerator
+    arm_id: panda
+
+rf_joint_state_controller:
+   type: joint_state_controller/JointStateController
+   publish_rate: 50
+
+rf_move_to_contact:
+    type: rf_move_to_contact/RFMoveToContact
+    arm_id: panda
+

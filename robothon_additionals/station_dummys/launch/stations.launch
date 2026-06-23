@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<launch>
+  
+  <node pkg="station_dummys" type="eol.py" name="eol_test_station"   output="screen" />
+  <node pkg="station_dummys" type="laser.py" name="laser_station"   output="screen" />
+
+
+  
+</launch>
+

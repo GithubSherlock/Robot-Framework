@@ -1,0 +1,24 @@
+# Max speed for translation [m/s] and rotation [rad/s]
+# Max values as specified by franka_ros are 1.7 m/s and 2.5 rad/s
+# Please not that these max values are limits and should not be used.
+float64[2] dX_max
+
+# Max acceleration for translation [m/s²] and rotation [rad/s²]
+# Max values as specified by franka_ros are 13 m/s² and 25 rad/s²
+# Please not that these max values are limits and should not be used.
+float64[2] ddX_max
+
+# Time scale/override for translation and rotation
+# (Full specified speed and acceleration = 1;
+# Half specified Speed and acceleration = 0.5)
+float64[2] t_scale
+
+float64[3] direction
+
+float64 contact_force
+
+bool useEECoordinates
+---
+# Define the result
+bool success
+---

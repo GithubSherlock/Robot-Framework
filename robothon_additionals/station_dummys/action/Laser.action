@@ -1,0 +1,10 @@
+#goal definition
+bool new_esc_loaded
+---
+#result definition
+# 1: not finished; 
+# 2 : finished 
+int32 laser_succeeded
+---
+#feedback
+int32 time_remaining

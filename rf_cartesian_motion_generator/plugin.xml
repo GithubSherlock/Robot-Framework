@@ -1,0 +1,9 @@
+<library path="lib/librf_cartesian_motion_generator">
+  <class name="rf_cartesian_motion_generator/RFCartesianMotionGenerator"
+         type="rf::RFCartesianMotionGenerator"
+         base_class_type="controller_interface::ControllerBase">
+    <description>
+      A cartesian motion generator for a franka robot.
+    </description>
+  </class>
+</library>

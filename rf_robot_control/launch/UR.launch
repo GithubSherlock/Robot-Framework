@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<!--
+@file test.launch
+
+@author Dwayne Steinke
+@date 09.10.19
+
+@brief Launch file to launch the universal robots driver and load controllers for use with rf_robot_control.
+
+@param robot_ip The robot IP-address
+@param load_gripper
+
+UR.launch
+rf_robot_control
+
+Created by Tom Hattendorf on 11.02.22 for a project thesis at the
+Institute of Automatic Control (IRT), Leibniz University Hannover.
+-->
+
+<launch>
+  <arg name="robot_ip" default="192.168.1.7"/>
+  <arg name="kinematics_config" default="$(find rf_robot_control)/config/kinematics.yaml"/>
+  <include file="$(find ur_robot_driver)/launch/ur3e_bringup.launch" >
+    <arg name="robot_ip" value="$(arg robot_ip)" />
+    <arg name="kinematics_config" value="$(arg kinematics_config)" />
+  </include>
+
+
+<!-- Load joint controller configurations from YAML file to parameter server -->
+  <rosparam command="load" file="$(find rf_robot_control)/config/rf_ur_controllers_and_motion_generators.yaml" />
+  <!-- <rosparam command="load" file="$(find rf_robot_control)/config/custom_points.yaml"/> -->
+
+<node name="ur_adapter_node" pkg="rf_ur_adapter" type="ur_adapter" output="screen"/>
+
+<node name="controller_manager" pkg="controller_manager" type="spawner" respawn="false" output="screen" args="--stopped rf_ptp_motion_generator rf_cartesian_motion_generator rf_move_to_contact" />
+
+</launch>

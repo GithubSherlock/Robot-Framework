@@ -1,0 +1,67 @@
+# ========================
+# IDE & Editor
+# ========================
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+*.xcodeproj/
+
+# ========================
+# Qt Creator
+# ========================
+
+*.config
+*.creator
+*.creator.user
+*.files
+*.includes
+
+# ========================
+# macOS
+# ========================
+
+.DS_Store
+
+# ========================
+# Doxygen 生成文档
+# ========================
+
+*.png
+*.svg
+*.html
+*.js
+*.md5
+*.map
+*.css
+
+# ========================
+# LaTeX
+# ========================
+
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.out
+*.nav
+*.tdo
+*.toc
+*.log
+*.lab
+*.synctex
+*.synctex.gz
+
+# ========================
+# 编译产物 & 备份
+# ========================
+
+*~
+*.user
+*.clang_complete
+
+# 备份文件（如 "CMakeLists 2.txt"、"package 2.xml"）
+* 2.*

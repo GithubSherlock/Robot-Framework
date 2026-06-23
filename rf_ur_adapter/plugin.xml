@@ -1,0 +1,19 @@
+<library path="lib/librf_ur_adapter">
+  <class name="rf_ur_adapter/URMoveToContact"
+         type="rf::RFURMoveToContact"
+         base_class_type="controller_interface::ControllerBase">
+    <description>
+      A move to contact controller for a universal robot.
+    </description>
+  </class>
+</library>
+
+<library path="lib/librf_ur_adapter">
+  <class name="rf_ur_adapter/URCartesianMotionGenerator"
+         type="rf::RFURCartesianMotionGenerator"
+         base_class_type="controller_interface::ControllerBase">
+    <description>
+      A move to cartesian mnotion generaator for a universal robot.
+    </description>
+  </class>
+</library>

@@ -1,0 +1,9 @@
+<library path="lib/librf_move_to_contact">
+  <class name="rf_move_to_contact/RFMoveToContact"
+         type="rf::RFMoveToContact"
+         base_class_type="controller_interface::ControllerBase">
+    <description>
+      A move to contact controller for a franka robot.
+    </description>
+  </class>
+</library>

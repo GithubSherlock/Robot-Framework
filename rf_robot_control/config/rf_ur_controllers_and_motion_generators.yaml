@@ -1,0 +1,50 @@
+## @file rf_controllers_and_motion_generators.yaml
+##
+## @author Dwayne Steinke
+## @date 09.10.19
+##
+## @brief Controller and motion generator decleration
+##
+## The controllers can be loaded in a launch file and used with ros control.
+##
+## rf_controllers_and_motion_generators.yaml
+## rf_robot_control
+##
+## Created by Dwayne Steinke on 09.10.19 for a project thesis at the
+## Institute of Automatic Control (IRT), Leibniz University Hannover.
+##
+
+joint_names: &joint_names
+  - shoulder_pan_joint
+  - shoulder_lift_joint
+  - elbow_joint
+  - wrist_1_joint
+  - wrist_2_joint
+  - wrist_3_joint
+
+rf_joint_state_controller:
+   type: joint_state_controller/JointStateController
+   publish_rate: 50
+
+rf_move_to_contact:
+    type: rf_ur_adapter/URMoveToContact
+
+  
+rf_ptp_motion_generator:
+   type: position_controllers/ScaledJointTrajectoryController
+   joints: *joint_names
+   constraints:
+      goal_time: 0.6
+      stopped_velocity_tolerance: 0.05
+      shoulder_pan_joint: {trajectory: 0.2, goal: 0.1}
+      shoulder_lift_joint: {trajectory: 0.2, goal: 0.1}
+      elbow_joint: {trajectory: 0.2, goal: 0.1}
+      wrist_1_joint: {trajectory: 0.2, goal: 0.1}
+      wrist_2_joint: {trajectory: 0.2, goal: 0.1}
+      wrist_3_joint: {trajectory: 0.2, goal: 0.1}
+   stop_trajectory_duration: 0.5
+   state_publish_rate: 50
+   action_monitor_rate: 20
+
+rf_cartesian_motion_generator:
+    type: rf_ur_adapter/URCartesianMotionGenerator
